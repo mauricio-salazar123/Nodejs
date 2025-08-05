@@ -1,0 +1,32 @@
+### Recuperar todas las películas
+GET http://localhost:1234/movies
+
+### Recuperar una película por ID
+GET http://localhost:1234/movies/6a360a18-c645-4b47-9a7b-2a71babbf3e0
+
+### Recuperar peliculas por género
+GET http://localhost:1234/movies?genre=action
+
+### Crear una nueva película
+POST http://localhost:1234/movies
+Content-Type: application/json
+
+{
+    "sql" : "SELECT * FROM movies;",
+  "title": "The GodFather ",
+  "year": 1975,
+  "director": "Francis Ford Coppola",
+  "duration": 175,
+  "poster": "https://ichef.bbci.co.uk/images/ic/640x360/p09082fy.jpg",
+  "genre": [
+    "Crime", 
+    "Drama"
+    ]
+}
+### Actualizar una película existente
+PATCH http://localhost:1234/movies/6a360a18-c645-4b47-9a7b-2a71babbf3e0
+Content-Type: application/json
+
+{
+    "year": 1990
+}
